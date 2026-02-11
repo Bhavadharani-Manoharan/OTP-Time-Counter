@@ -1,0 +1,177 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff4e6;
+}
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  width: 360px;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+h2 {
+  text-align: center;
+  color: #ff7a00;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #ff7a00;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+button {
+  width: 100%;
+  height: 44px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background-color: #ff7a00;
+}
+
+button:disabled {
+  background-color: #ffb266;
+  cursor: not-allowed;
+}
+.success-text {
+  color: green;
+  font-size: 14px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+.verify-btn {
+  background-color: #ffb266; /* light orange */
+  cursor: not-allowed;
+}
+
+.verify-btn:enabled {
+  background-color: #ff7a00; /* dark orange */
+  cursor: pointer;
+}
+
+
+/* body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff4e6;
+}
+
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 320px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+h2 {
+  text-align: center;
+  color: #ff7a00;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #ff7a00;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #ccc;
+}
+
+.timer {
+  margin-top: 10px;
+  color: #ff7a00;
+  text-align: center;
+}
+
+.expired {
+  color: red;
+  text-align: center;
+}
+
+.resend {
+  background: #ffa94d;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  color: white;
+}
+
+.toast.success {
+  background: green;
+}
+
+.toast.error {
+  background: red;
+} */

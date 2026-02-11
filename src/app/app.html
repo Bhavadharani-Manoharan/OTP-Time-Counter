@@ -1,0 +1,98 @@
+<div class="app-container">
+
+  
+  <div class="card" *ngIf="showSignup">
+
+    <h2>Signup</h2>
+
+    <input
+      type="text"
+      placeholder="Username"
+      [(ngModel)]="username"
+      (input)="validateUsername($event)"
+    />
+    <div class="error-text" *ngIf="usernameError">
+      {{ usernameError }}
+    </div>
+
+    <div class="password-wrapper">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="password"
+        (input)="validatePassword()"
+      />
+      <span class="eye" (click)="togglePassword()">
+        {{ showPassword ? '🙈' : '👁️' }}
+      </span>
+    </div>
+    <div class="error-text" *ngIf="passwordError">
+      {{ passwordError }}
+    </div>
+
+    <div class="password-wrapper">
+      <input
+        [type]="showConfirmPassword ? 'text' : 'password'"
+        placeholder="Confirm Password"
+        [(ngModel)]="confirmPassword"
+        (input)="validatePassword()"
+      />
+      <span class="eye" (click)="toggleConfirmPassword()">
+        {{ showConfirmPassword ? '🙈' : '👁️' }}
+      </span>
+    </div>
+    <div class="error-text" *ngIf="confirmPasswordError">
+      {{ confirmPasswordError }}
+    </div>
+
+    <button
+      [disabled]="!isUsernameValid || !isPasswordValid"
+      (click)="signup()">
+      Signup
+    </button>
+
+  </div>
+
+  
+  <div class="card" *ngIf="showOtp">
+
+    <h2>OTP Verification</h2>
+
+    <input
+      type="text"
+      maxlength="6"
+      placeholder="Enter OTP"
+      [(ngModel)]="otp"
+      (keypress)="blockNonDigits($event)"
+      (input)="sanitizeOtp($event)"
+    />
+
+    <div class="error-text" *ngIf="otpError">
+      {{ otpError }}
+    </div>
+
+    <p *ngIf="!otpExpired()">
+      Time left: {{ timer() }}s
+    </p>
+
+    <button
+      class="verify-btn"
+      [disabled]="otp.length !== 6"
+      (click)="verifyOtp()">
+      Verify OTP
+    </button>
+
+    <p class="success-text" *ngIf="otpVerified">
+      OTP successfully verified
+    </p>
+
+    <button
+      *ngIf="otpExpired() && !resendUsed"
+      (click)="resendOtp()">
+      Resend OTP
+    </button>
+
+  </div>
+
+</div>
+ 
